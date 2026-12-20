@@ -1,0 +1,465 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex</title>
+<meta name="description" content="Alex’s personal website: projects, technical notes, and experiments.">
+<style>/* Adapted from https://github.com/antfu/antfu.me/blob/main/src/styles/prose.css (MIT).
+   See LICENSE-ANTFU.txt. */
+:root {
+  --prose-max-width: 65ch;
+  --prose-width: min(var(--prose-max-width), 100%);
+  --prose-margin: calc(calc(100vw - var(--prose-width)) / 2);
+}
+
+.prose {
+  color: var(--fg);
+  max-width: var(--prose-max-width);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.prose [class~='lead'] {
+  color: #4b5563;
+  font-size: 1.25em;
+  line-height: 1.6;
+  margin-top: 1.2em;
+  margin-bottom: 1.2em;
+}
+.prose a {
+  color: var(--fg-deeper);
+  text-decoration: none;
+  font-weight: 500;
+}
+.prose strong {
+  color: var(--fg-deep);
+  font-weight: 600;
+}
+.prose ol[type='A'] {
+  --list-counter-style: upper-alpha;
+}
+.prose ol[type='a'] {
+  --list-counter-style: lower-alpha;
+}
+.prose ol[type='A s'] {
+  --list-counter-style: upper-alpha;
+}
+.prose ol[type='a s'] {
+  --list-counter-style: lower-alpha;
+}
+.prose ol[type='I'] {
+  --list-counter-style: upper-roman;
+}
+.prose ol[type='i'] {
+  --list-counter-style: lower-roman;
+}
+.prose ol[type='I s'] {
+  --list-counter-style: upper-roman;
+}
+.prose ol[type='i s'] {
+  --list-counter-style: lower-roman;
+}
+.prose ol[type='1'] {
+  --list-counter-style: decimal;
+}
+.prose ol > li {
+  position: relative;
+  padding-left: 1.75em;
+}
+.prose ol > li::before {
+  content: counter(list-item, var(--list-counter-style, decimal)) '.';
+  position: absolute;
+  font-weight: 400;
+  color: #6b7280;
+  left: 0;
+}
+.prose ul > li {
+  position: relative;
+  padding-left: 1.75em;
+}
+.prose ul > li::before {
+  content: '';
+  position: absolute;
+  background-color: #d1d5db;
+  border-radius: 50%;
+  width: 0.375em;
+  height: 0.375em;
+  top: calc(0.875em - 0.1875em);
+  left: 0.25em;
+}
+.prose hr {
+  border-color: rgba(125, 125, 125, 0.3);
+  margin-top: 3em;
+  margin-bottom: 3em;
+}
+.prose blockquote {
+  font-weight: 500;
+  font-style: italic;
+  color: inherit;
+  border-left-width: 0.25rem;
+  border-color: rgba(125, 125, 125, 0.3);
+  quotes: '\201C' '\201D' '\2018' '\2019';
+  margin-top: 1.6em;
+  margin-bottom: 1.6em;
+  padding-left: 1em;
+}
+.prose blockquote p:first-of-type::before {
+  content: open-quote;
+}
+.prose blockquote p:last-of-type::after {
+  content: close-quote;
+}
+.prose h1 {
+  color: var(--fg-deeper);
+  font-weight: 800;
+  font-size: 2.25em;
+  margin-top: 0;
+  margin-bottom: 0.8888889em;
+  line-height: 1.1111111;
+}
+.prose h2 {
+  color: var(--fg-deep);
+  font-weight: 700;
+  font-size: 1.5em;
+  margin-top: 2em;
+  margin-bottom: 1em;
+  line-height: 1.3333333;
+}
+.prose h3 {
+  color: inherit;
+  font-weight: 600;
+  font-size: 1.25em;
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  line-height: 1.6;
+  opacity: 0.7;
+}
+.prose h4 {
+  color: inherit;
+  font-weight: 600;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  line-height: 1.5;
+}
+.prose figure figcaption {
+  color: #6b7280;
+  font-size: 0.875em;
+  line-height: 1.4285714;
+  margin-top: 0.8571429em;
+}
+.prose code {
+  --uno: font-mono;
+  color: var(--fg-deep);
+  font-weight: 500;
+  font-size: 0.9em;
+  background-color: #aaaaaa18;
+  border-radius: 0.25rem;
+  padding: 0.2em 0.3em;
+  margin: -0.2em 0;
+}
+.prose a code {
+  color: #111827;
+}
+.prose pre {
+  color: #e5e7eb;
+  overflow-x: auto;
+  font-size: 0.875em;
+  line-height: 1.7142857;
+  margin-top: 1.7142857em;
+  margin-bottom: 1.7142857em;
+  border-radius: 0.375rem;
+  padding-top: 0.8571429em;
+  padding-right: 1.1428571em;
+  padding-bottom: 0.8571429em;
+  padding-left: 1.1428571em;
+}
+.prose pre code {
+  background-color: transparent;
+  border-width: 0;
+  border-radius: 0;
+  padding: 0;
+  font-weight: 400;
+  color: inherit;
+  font-size: inherit;
+  font-family: inherit;
+  line-height: inherit;
+}
+.prose pre code::before {
+  content: none;
+}
+.prose pre code::after {
+  content: none;
+}
+.prose table {
+  width: 100%;
+  table-layout: auto;
+  text-align: left;
+  margin-top: 2em;
+  margin-bottom: 2em;
+  font-size: 0.875em;
+  line-height: 1.7142857;
+}
+.prose thead {
+  color: var(--fg-deep);
+  font-weight: 600;
+  border-bottom-width: 1px;
+  border-bottom-color: #8882;
+}
+.prose thead th {
+  vertical-align: bottom;
+  padding-right: 0.5714286em;
+  padding-bottom: 0.5714286em;
+  padding-left: 0.5714286em;
+}
+.prose tbody tr {
+  border-bottom-width: 1px;
+  border-bottom-color: #8882;
+}
+.prose tbody tr:last-child {
+  border-bottom-width: 0;
+}
+.prose tbody td {
+  vertical-align: top;
+  padding-top: 0.5714286em;
+  padding-right: 0.5714286em;
+  padding-bottom: 0.5714286em;
+  padding-left: 0.5714286em;
+}
+.prose p {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+}
+.prose img {
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+.prose .photos img {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.prose video {
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+.prose figure {
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+.prose figure > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.prose h2 code {
+  font-size: 0.875em;
+}
+.prose h3 code {
+  font-size: 0.9em;
+}
+.prose ol {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+  list-style-type: none;
+}
+.prose ul {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+  list-style-type: none;
+}
+.prose li {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+.prose > ul > li p {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+}
+.prose > ol > li > *:first-child {
+  margin-top: 1.25em;
+}
+.prose > ol > li > *:last-child {
+  margin-bottom: 1.25em;
+}
+.prose ul ul,
+.prose ul ol,
+.prose ol ul,
+.prose ol ol {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+}
+.prose hr + * {
+  margin-top: 0;
+}
+.prose h2 + * {
+  margin-top: 0;
+}
+.prose h3 + * {
+  margin-top: 0;
+}
+.prose h4 + * {
+  margin-top: 0;
+}
+.prose h6 {
+  text-transform: uppercase;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  opacity: 0.5;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+.prose thead th:first-child {
+  padding-left: 0;
+}
+.prose thead th:last-child {
+  padding-right: 0;
+}
+.prose tbody td:first-child {
+  padding-left: 0;
+}
+.prose tbody td:last-child {
+  padding-right: 0;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}
+.prose b {
+  color: var(--fg-deep);
+}
+.prose em {
+  color: inherit;
+}
+
+/* Layout adaptations of the MIT-licensed antfu/antfu.me styles.
+   See LICENSE-ANTFU.txt. This site's content is not Anthony's. */
+:root { --c-bg:#fff; --c-scrollbar:#eee; --c-scrollbar-hover:#bbb; --fg:#555; --fg-deep:#222; --fg-deeper:#000; --fg-light:#737373; --line:#8883; color-scheme:light; }
+html.dark { --c-bg:#050505; --c-scrollbar:#111; --c-scrollbar-hover:#222; --fg:#bbb; --fg-deep:#ddd; --fg-deeper:#fff; --fg-light:#999; color-scheme:dark; }
+*{box-sizing:border-box} html{background:var(--c-bg);overflow-y:scroll;scrollbar-color:var(--c-scrollbar) var(--c-bg)}
+body{margin:0;font:16px/1.75 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg)}
+a{color:inherit}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:2px solid var(--fg-light);outline-offset:5px}
+::selection{background:#8884}
+.site-header{padding:1.65rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:relative;z-index:2}
+.logo{font:750 2.5rem/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.1em;color:var(--fg-deeper);text-decoration:none;opacity:.8}
+.logo span{color:var(--fg-light)}.site-header nav{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;justify-content:flex-end}
+.site-header nav a,.nav-icon{color:inherit;text-decoration:none;opacity:.72;transition:opacity .2s ease;line-height:1.5}
+.site-header nav a:hover,.nav-icon:hover,.site-header nav [aria-current=page]{opacity:1;color:var(--fg-deeper)}
+.nav-icon{display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:26px;border:0;background:none;padding:3px}
+.nav-icon svg{width:21px;height:21px}.nav-icon .moon{display:none}.dark .nav-icon .sun{display:none}.dark .nav-icon .moon{display:block}
+main.prose,.site-footer{width:min(65ch,calc(100% - 3.5rem));margin-left:auto;margin-right:auto}
+main.prose{position:relative;padding-top:4.15rem;padding-bottom:2.75rem;min-height:60vh}
+.site-footer{border-top:1px solid var(--line);font-size:.82rem;color:var(--fg-light);padding:1.6rem 0 3rem;position:relative}
+.site-footer p{margin:.2rem 0}.site-footer a{text-decoration:underline;text-underline-offset:3px}
+.plum{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;mask-image:radial-gradient(ellipse at center,transparent 24%,#000 88%);-webkit-mask-image:radial-gradient(ellipse at center,transparent 24%,#000 88%)}
+.skip{position:fixed;left:1rem;top:-100px;background:var(--c-bg);padding:.5rem 1rem;z-index:5}.skip:focus{top:1rem}
+.prose{--fg-light:inherit;line-height:1.75;color:var(--fg);overflow-wrap:break-word}.prose h1{font-size:2.25rem;letter-spacing:-.045em;line-height:1.1;color:var(--fg-deeper);margin:0 0 1.3em;font-weight:750}
+.prose h2{color:var(--fg-deep);font-size:1.4rem;font-weight:650;line-height:1.4;letter-spacing:-.025em;margin:2.1em 0 .75em}
+.prose p{margin:1.25em 0}.prose strong{color:var(--fg-deep)}.prose a:not(.note):not(.project){color:var(--fg-deeper);font-weight:inherit;text-decoration:none;border-bottom:1px solid rgba(125,125,125,.3);transition:border .3s ease}.prose a:not(.note):not(.project):hover{border-color:var(--fg-deeper)}
+.prose ul{padding-left:1.15rem;margin:1.1em 0}.prose li{margin:.5em 0}.prose hr{width:50px;margin:2.5em auto;border:0;border-top:1px solid var(--line)}
+.light,time{color:var(--fg-light);font-size:.87rem}
+.link-line{display:flex;flex-wrap:wrap;gap:.4rem 1rem;line-height:1.8;font-size:.92rem}.link-line span{display:inline-block}
+.note-list{margin-top:1rem}.note{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:.53rem 0;color:var(--fg);text-decoration:none;transition:color .2s}.note span{min-width:0;font-size:1.02rem}.note:hover{color:var(--fg-deeper)}.note:hover span{text-decoration:underline;text-underline-offset:4px}.note time{flex-shrink:0}
+.year{font-size:5.25rem;line-height:1.1;margin:1.9rem 0 .4rem -.2rem;font-weight:750;letter-spacing:-.09em;color:transparent;-webkit-text-stroke:1px var(--fg-light);opacity:.26;user-select:none}
+.project-list{display:grid;gap:1.1rem}.project{display:flex;gap:1.1rem;align-items:flex-start;color:var(--fg);text-decoration:none;padding:.55rem 0}.project:hover strong{text-decoration:underline;text-underline-offset:4px}
+.project .symbol{flex:0 0 40px;font:650 2rem/1.4 system-ui;color:var(--fg-light);text-align:center}
+.project strong{display:block;font-size:1.06rem}.project small{display:block;color:var(--fg-light);font-size:.78rem}.project p{margin:.35rem 0;font-size:.93rem}
+.regrow{font-size:.75rem;border:0;background:none;color:var(--fg-light);padding:.3rem 0;text-decoration:underline;text-underline-offset:3px}
+.article time{display:block;margin-bottom:2rem}.article h1{margin:1rem 0 .75rem}.article .back{font-size:.83rem;border:0!important}
+.article pre{padding:1rem;background:#8881;border:1px solid var(--line);border-radius:5px;overflow:auto;white-space:pre;overflow-wrap:normal}
+.article code{font-size:.88em;font-family:"DM Mono",ui-monospace,SFMono-Regular,Consolas,monospace}.article img{max-width:100%;height:auto}.article table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}.article th,.article td{border:1px solid var(--line);padding:.4rem .7rem}
+@keyframes slide-enter{0%{translate:0 10px;opacity:0}to{translate:0 0;opacity:1}}
+@media(prefers-reduced-motion:no-preference){.slide-enter-content>*{--enter-step:90ms;animation:slide-enter .65s both 1;animation-delay:calc(var(--enter-stage,0)*var(--enter-step))}.slide-enter-content>*:nth-child(2){--enter-stage:1}.slide-enter-content>*:nth-child(3){--enter-stage:2}.slide-enter-content>*:nth-child(4){--enter-stage:3}.slide-enter-content>*:nth-child(5){--enter-stage:4}}
+@media (max-width:640px){.site-header{padding:1rem 1.35rem;gap:.8rem}.site-header nav{gap:.8rem;font-size:.91rem}.logo{font-size:2.2rem}.nav-icon{min-width:23px}.nav-icon svg{width:18px;height:18px}main.prose,.site-footer{width:calc(100% - 2.7rem)}main.prose{padding-top:2.8rem}.prose h1{font-size:2rem}.note{gap:9px}.note time{font-size:.77rem}.plum{mask-image:radial-gradient(ellipse at center,transparent 58%,#000 100%);-webkit-mask-image:radial-gradient(ellipse at center,transparent 58%,#000 100%)}}
+@media (max-width:350px){.site-header{padding:1rem}.site-header nav{gap:.55rem;font-size:.82rem}}
+@media print{.plum,.site-header,.regrow{display:none}}
+.prose ul,.prose ol{padding-left:0}.article pre{color:var(--fg-deeper)}
+</style>
+<script>try {const v=localStorage.getItem('alex-color');document.documentElement.classList.toggle('dark',v ? v==='dark' : matchMedia('(prefers-color-scheme: dark)').matches)}catch(_){}</script>
+
+</head><body><a class="skip" href="#content">Skip to content</a><canvas class="plum" id="plum" aria-hidden="true"></canvas><header class="site-header">
+  <a href="#home" class="logo" aria-label="Alex home">A<span>.</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#notes">Blog</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="https://github.com/Bepr4" class="nav-icon" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.69-.22.69-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.81c.85 0 1.7.12 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+    <button type="button" id="theme" class="nav-icon" aria-label="Toggle color scheme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 15A9 9 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z"/></svg></button>
+  </nav>
+</header>
+<main class="prose" id="content"><section id="home" class="route slide-enter-content" ><h1>Alex</h1>
+<p>Hi! I'm Alex.</p>
+<p>I like building small things and understanding the systems behind them. At the moment I'm exploring AI systems, software engineering, and the craft of making useful products.</p>
+<p>我希望这里成为一个记录好奇心的地方。写下真正想明白的问题，展示亲手做过的作品，偶尔分享一些还不成熟的实验。</p>
+<div class="link-line"><span class="light">Current interests</span><span>AI systems · Security · Product design</span></div>
+<h2>Things I've worked on</h2><ul><li><a href="https://github.com/Bepr4/mdpolish">mdpolish</a> — A shared lab library for precise and reproducible Markdown editing.</li><li><a href="https://github.com/Bepr4/Bepr4.github.io">This website</a> — A quiet place for notes and projects, built in the open.</li></ul>
+<p><a href="#projects">More projects</a></p><h2>Recent notes</h2><div class="note-list"><a class="note" href="https://github.com/Bepr4/Bepr4.github.io/blob/main/_posts/2025-09-24-Leetcode1%E4%B8%A4%E6%95%B0%E4%B9%8B%E5%92%8C.md"><span>1.两数之和</span><time datetime="2024-09-24">Sep 24, 2024</time></a><a class="note" href="https://github.com/Bepr4/Bepr4.github.io/blob/main/_posts/2025-09-15-myfirstblog.md"><span>我的第一篇 Jekyll 博客</span><time datetime="2024-09-15">Sep 15, 2024</time></a></div>
+<p><a href="#notes">All notes</a></p><hr><p>Find me on <a href="https://github.com/Bepr4">GitHub</a>.</p><button type="button" class="regrow" id="regrow">Regrow the background</button></section><section id="notes" class="route slide-enter-content" hidden><h1>Blog</h1><p class="light">关于技术、学习与做东西的记录。</p><div class="note-list"><div class="year" aria-label="2024">2024</div><a class="note" href="https://github.com/Bepr4/Bepr4.github.io/blob/main/_posts/2025-09-24-Leetcode1%E4%B8%A4%E6%95%B0%E4%B9%8B%E5%92%8C.md"><span>1.两数之和</span><time datetime="2024-09-24">Sep 24, 2024</time></a><a class="note" href="https://github.com/Bepr4/Bepr4.github.io/blob/main/_posts/2025-09-15-myfirstblog.md"><span>我的第一篇 Jekyll 博客</span><time datetime="2024-09-15">Sep 15, 2024</time></a></div></section><section id="projects" class="route slide-enter-content" hidden><h1>Projects</h1>
+<p>一些公开的作品，以及可以继续打磨的实验。</p>
+
+<h2>Tools</h2>
+
+<div class="project-list">
+<a class="project" href="https://github.com/Bepr4/mdpolish"><span class="symbol" aria-hidden="true">≡</span><div><strong>mdpolish</strong><small>Shared lab project · Python</small><p>用于精确修改 Markdown、组织处理流程与审查记录的库。</p></div></a>
+</div>
+
+<h2>Experiments</h2>
+
+<div class="project-list">
+<a class="project" href="https://github.com/Bepr4/Bepr4.github.io"><span class="symbol" aria-hidden="true">A.</span><div><strong>This website</strong><small>Personal · Web</small><p>记录思考、试验交互、展示新作品的个人空间。</p></div></a>
+</div>
+
+<p><a href="https://github.com/Bepr4?tab=repositories">More on GitHub</a></p>
+</section><section id="about" class="route slide-enter-content" hidden><h1>About</h1><p>你好，我是 Alex。</p><p>我喜欢从真实的问题出发，弄清楚它背后的机制，再试着亲手做出一个解决方案。</p><p>目前关注 AI 系统、软件工程和产品设计。我希望这个站点的内容能够随着实践不断变化，无须为了更新时间而刻意生产内容。</p><ul><li><a href="#notes">Blog</a></li><li><a href="#projects">Projects</a></li><li><a href="https://github.com/Bepr4">GitHub</a></li></ul></section></main><footer class="site-footer"><p>© Alex · <a href="https://github.com/Bepr4">GitHub</a> · <a href="https://bepr4.github.io/feed.xml">RSS</a></p><p>Inspired by <a href="https://antfu.me/">Anthony Fu</a>. <a href="https://github.com/antfu/antfu.me">MIT-licensed code reference</a>.</p></footer>
+<script>/* ArtPlum adaptation based on Anthony Fu (MIT) — antfu.me/src/components/ArtPlum.vue.
+   Ported from Vue to vanilla JS and bounded for a lightweight static site. */
+(() => {
+  const root = document.documentElement;
+  const theme = document.getElementById('theme');
+  function syncTheme() {
+    if(theme) { const dark = root.classList.contains('dark'); theme.setAttribute('aria-pressed',String(dark));theme.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode'); }
+  }
+  syncTheme();
+  theme?.addEventListener('click', () => {
+    root.classList.toggle('dark'); syncTheme();
+    try {localStorage.setItem('alex-color',root.classList.contains('dark')?'dark':'light')}catch(_){}
+  });
+  const canvas = document.getElementById('plum');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if(!ctx) return;
+  const {random,cos,sin,PI}=Math, R15=PI/12, MIN_BRANCH=30, MAX_LINES=5500;
+  let w=0,h=0,steps=[],drawn=0,raf=0,last=0;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function step(x,y,rad,counter={value:0}) {
+    if(drawn>=MAX_LINES)return;
+    const length=random()*7; counter.value++;drawn++;
+    const nx=x+length*cos(rad),ny=y+length*sin(rad);
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(nx,ny);ctx.stroke();
+    if(nx < -100 || nx>w+100 || ny < -100 || ny>h+100)return;
+    const rate=counter.value<=MIN_BRANCH?.8:.5;
+    const rad1=rad+random()*R15,rad2=rad-random()*R15;
+    if(random()<rate)steps.push(()=>step(nx,ny,rad1,counter));
+    if(random()<rate)steps.push(()=>step(nx,ny,rad2,counter));
+  }
+  function advance(organic=true){
+    const previous=steps;steps=[];
+    previous.forEach(fn=>{ if(drawn>=MAX_LINES)return; if(organic && random()<.5)steps.push(fn);else fn(); });
+  }
+  function frame(t){
+    if(t-last>=25){advance();last=t;}
+    if(steps.length && drawn<MAX_LINES)raf=requestAnimationFrame(frame);
+  }
+  function start(){
+    cancelAnimationFrame(raf);
+    w=window.innerWidth;h=window.innerHeight;
+    const dpi=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.round(w*dpi);canvas.height=Math.round(h*dpi);
+    ctx.setTransform(dpi,0,0,dpi,0,0);ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.strokeStyle='#88888838';
+    drawn=0;last=0; const middle=()=>random()*.6+.2;
+    steps=[()=>step(middle()*w,-5,PI/2),()=>step(middle()*w,h+5,-PI/2),()=>step(-5,middle()*h,0),()=>step(w+5,middle()*h,PI)];
+    if(w<500)steps=steps.slice(0,2);
+    if(reduced){for(let i=0;i<90&&steps.length&&drawn<MAX_LINES;i++)advance(false);}
+    else raf=requestAnimationFrame(frame);
+  }
+  let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(start,150)});
+  document.getElementById('regrow')?.addEventListener('click',start);
+  start();
+})();
+</script><script>const routes=['home','notes','projects','about'];function route(){const id=location.hash.slice(1)||'home';const page=routes.includes(id)?id:'home';for(const r of routes){document.getElementById(r).hidden=r!==page;}document.querySelectorAll('nav a[href^="#"]').forEach(a=>{if(a.getAttribute('href')==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=page==='home'?'Alex':page.charAt(0).toUpperCase()+page.slice(1)+' · Alex';window.scrollTo(0,0)}window.addEventListener('hashchange',route);route();</script></body></html>
